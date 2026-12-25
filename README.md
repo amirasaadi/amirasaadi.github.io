@@ -2,7 +2,7 @@
 
 Personal website and technical blog on AI engineering, information retrieval and computational neuroscience.
 
-[Website](https://amirasaadi.github.io/) · [Blog](https://amirasaadi.github.io/blog/) · [Projects](https://amirasaadi.github.io/projects/) · [Research](https://amirasaadi.github.io/research/)
+[Website](https://amirhoseinasaadi.com/) · [Blog](https://amirhoseinasaadi.com/blog/) · [Projects](https://amirhoseinasaadi.com/projects/) · [Research](https://amirhoseinasaadi.com/research/)
 
 ## Tech stack
 

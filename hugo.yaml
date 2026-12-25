@@ -1,4 +1,4 @@
-baseURL: "https://amirasaadi.github.io/"
+baseURL: "https://amirhoseinasaadi.com/"
 locale: "en-us"
 title: "Amir Hosein Asaadi"
 theme: "PaperMod"
@@ -76,7 +76,7 @@ menu:
       weight: 30
     - name: CV
       title: Download CV (PDF)
-      url: https://amirasaadi.github.io/Amirhosein%20Asaadi%20CV.pdf
+      url: https://amirhoseinasaadi.com/Amirhosein%20Asaadi%20CV.pdf
       weight: 40
 
 outputs:

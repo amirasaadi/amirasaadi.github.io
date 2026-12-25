@@ -35,7 +35,7 @@ Use synthetic posts only in an isolated test copy. Never publish fixtures or cha
 
 - Keep PaperMod’s typography, responsive layout and light/dark behavior. At 375 and 1280 CSS pixels, check readable text, visible keyboard focus and no page-wide horizontal scrolling, including code and equations.
 - Keep core navigation and articles usable without JavaScript. Limit extra scripts to features that need them. Prefer native Hugo and PaperMod support and review any additional dependency first.
-- Require a clean production build with no new warnings, broken internal links, localhost URLs or draft references. Preserve the production origin `https://amirasaadi.github.io/`.
+- Require a clean production build with no new warnings, broken internal links, localhost URLs or draft references. Preserve the production origin `https://amirhoseinasaadi.com/`.
 - Inventory old sections, fragment links and assets before cutover. Resolve omissions with the owner. Preserve legacy sources until removal is explicitly authorized.
 - Publish only approved facts and public materials. Apply the [confidentiality rules](../AGENTS.md) to all generated formats and repository files.
 
