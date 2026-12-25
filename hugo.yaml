@@ -1,0 +1,97 @@
+baseURL: "https://amirasaadi.github.io/"
+locale: "en-us"
+title: "Amir Hosein Asaadi"
+theme: "PaperMod"
+
+module:
+  mounts:
+    - source: images/AmirHoseinAsaadi.png
+      target: static/images/AmirHoseinAsaadi.png
+    - source: static
+      target: static
+    - source: "Amirhosein Asaadi CV.pdf"
+      target: "static/Amirhosein Asaadi CV.pdf"
+
+enableRobotsTXT: true
+enableEmoji: false
+
+params:
+  author: "Amir Hosein Asaadi"
+  description: "Amir Hosein Asaadi, AI Engineer at Ariverse. Writing on information retrieval, document intelligence and computational neuroscience."
+  defaultTheme: auto
+  disableThemeToggle: false
+
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowToc: true
+  TocOpen: false
+
+  mainSections:
+    - blog
+
+  label:
+    text: Home
+    icon: favicon-32x32.png
+    iconHeight: 24
+
+  homeInfoParams:
+    Title: "Amir Hosein Asaadi"
+    Role: AI Engineer at Ariverse
+    Content: I build search tools and document processing systems for international trade. My background is in artificial intelligence and computational neuroscience.
+
+  schema:
+    publisherType: Person
+    sameAs:
+      - "https://github.com/amirasaadi"
+      - "https://linkedin.com/in/asadiamir"
+      - "https://scholar.google.com/citations?user=d9xkWjAAAAAJ"
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/amirasaadi"
+    - name: linkedin
+      url: "https://linkedin.com/in/asadiamir"
+    - name: googlescholar
+      title: Google Scholar
+      url: "https://scholar.google.com/citations?user=d9xkWjAAAAAJ"
+    - name: email
+      url: "mailto:asaadi.amir@gmail.com"
+    - name: rss
+      url: "/index.xml"
+
+menu:
+  main:
+    - name: Blog
+      url: /blog/
+      weight: 10
+    - name: Projects
+      url: /projects/
+      weight: 20
+    - name: Research
+      url: /research/
+      weight: 30
+    - name: CV
+      title: Download CV (PDF)
+      url: https://amirasaadi.github.io/Amirhosein%20Asaadi%20CV.pdf
+      weight: 40
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+markup:
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          inline:
+            - ['\(', '\)']
+          block:
+            - ['$$', '$$']

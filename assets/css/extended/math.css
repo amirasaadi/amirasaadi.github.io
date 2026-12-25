@@ -1,0 +1,5 @@
+/* Keep wide equations scrollable within the article. */
+.post-content .katex:has(math[display="block"]) {
+    display: block;
+    overflow-x: auto;
+}

@@ -1,0 +1,71 @@
+name: Hugo Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install Hugo
+        env:
+          HUGO_VERSION: '0.173.1'
+          HUGO_SHA256: 0cc7262712d5e0da6a391c2d50d5aad54c49a7a42cb5e26c34a0ff7621eb3ab7
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 --output hugo.tar.gz \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "$HUGO_SHA256  hugo.tar.gz" | sha256sum --check
+          mkdir hugo-bin
+          tar -xzf hugo.tar.gz -C hugo-bin hugo
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+
+      - name: Build and verify the site
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          hugo version
+          hugo --environment production --minify --buildDrafts=false --destination "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/site"
+          for file in index.html blog/index.html projects/index.html research/index.html search/index.html archives/index.html tags/index.html index.json index.xml blog/index.xml sitemap.xml; do
+            test -s "$file"
+          done
+          cmp "$GITHUB_WORKSPACE/Amirhosein Asaadi CV.pdf" "Amirhosein Asaadi CV.pdf"
+          test ! -e blog/hello-world
+          if grep -rilE '/blog/hello-world/|https?://(localhost|127\.0\.0\.1):[0-9]+' --include='*.html' --include='*.xml' --include='*.json' .; then
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

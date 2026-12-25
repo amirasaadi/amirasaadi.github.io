@@ -1,0 +1,8 @@
+# Hugo build output, generated resources and build lock
+/public/
+/resources/_gen/
+/.hugo_build.lock
+
+# Local metadata and the unpublished sample bundle
+.DS_Store
+/content/blog/hello-world/
