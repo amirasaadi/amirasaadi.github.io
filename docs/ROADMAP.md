@@ -18,7 +18,7 @@ Home, Blog, Tags, Categories, site and blog RSS, empty JSON index (`[]`), sitema
 
 **NOT VERIFIED** — browser appearance, keyboard and interactive features, running development server (owner reported success), third-party links, accuracy of CV and professional claims, fresh-clone reproducibility and end-to-end Hugo deployment. Future acceptance checks below remain **NOT VERIFIED** until executed.
 
-## Planned work
+## Migration tasks
 
 Each row is a separate task. Dependencies reference task IDs. A dash means no prior task. Apply [AGENTS.md](../AGENTS.md) to every task and use [SPEC](SPEC.md) test cases. Keep test content isolated.
 
@@ -90,17 +90,21 @@ The publisher returned HTTP 503 during testing. The article also links to [PubMe
 
 | ID | Task | Depends on | Done when |
 | --- | --- | --- | --- |
-| D1 | **Local checks passed** — Audit production | A4, B6, C5 | Empty launch approved. Final editorial review remains with the owner. |
-| D2 | **Prepared** — Cutover and rollback | A4 | See the [release procedure](../README.md#github-pages-release). Owner approval is pending. |
-| D3 | **Prepared** — Build and deployment workflow | D2 | Local isolated build matched production. Remote workflow run pending. |
-| D4 | **Pending authorization** — Release and smoke test | D1, D3 | Record the merge SHA and live checks after explicit approval. |
+| D1 | **Complete** — Audit production | A4, B6, C5 | Owner approved the release with an empty blog. Production, privacy and draft checks passed. |
+| D2 | **Complete** — Cutover and rollback | A4 | Owner approved the [release procedure](../README.md#github-pages-release). Legacy baseline preserved at `517b9c8609ddc51e86fefc101ea0d29579312969`. |
+| D3 | **Complete** — Build and deployment workflow | D2 | [PR build](https://github.com/amirasaadi/amirasaadi.github.io/actions/runs/51782744469) passed. Pages switched to GitHub Actions with HTTPS enforced. |
+| D4 | **Complete** — Release and smoke test | D1, D3 | [PR #1](https://github.com/amirasaadi/amirasaadi.github.io/pull/1) merged into main at `751b03394017030a4654b936a063fec670863369`. [Build and deployment](https://github.com/amirasaadi/amirasaadi.github.io/actions/runs/51782832684) succeeded. |
+
+#### Live verification — 2026-12-25
+
+All 28 files served by [GitHub Pages](https://amirasaadi.github.io/) matched the local production build byte-for-byte, including the PDF, RSS feeds, sitemap and search index. Chrome loaded Home, Blog and Search. The search field accepted input and returned zero results for the empty index. Both the sample permalink and its source path returned 404. No rollback was needed.
 
 #### Release review — 2026-12-25
 
-- GitHub reported branch publishing from `main` at the root, HTTPS enforced, Actions enabled and the `github-pages` environment restricted to `main`. No remote change was made.
+- Before cutover, GitHub reported branch publishing from `main` at the root, HTTPS enforced, Actions enabled and the `github-pages` environment restricted to `main`.
 - F1–F6 passed locally with empty and isolated populated builds. Checked keyboard focus, search navigation, Chrome at 375 and 1280 pixels in both themes, internal links, fragments, canonical URLs, robots, sitemap and feeds. No sample or draft entered the 28-file artifact.
 - F7 content matches the legacy source. Nature returned 503 and the old blog.ir hostname failed DNS resolution here. The alternative PubMed record was reachable. F8 passed locally with HTTP 200 and a byte-identical PDF. The public CV contains email and phone details.
-- Search and Archive now use section indexes so PaperMod does not label them as articles. Home identifies the author as a person. The sample bundle stays local. This replaces the earlier A4 staging inventory. Include the workflow, current site sources, static icons and documentation. Record the deletion of tracked OS metadata. Keep legacy assets for rollback.
-- **NOT VERIFIED** — hosted Linux Actions run, live Hugo deployment, post-release smoke test, rollback execution, full external availability, other browsers and physical devices.
+- Search and Archive now use section indexes so PaperMod does not label them as articles. Home identifies the author as a person. The sample bundle stays local. This replaces the earlier A4 staging inventory. The migration includes the workflow, site sources, icons and documentation. It removes tracked OS metadata and retains legacy assets for rollback.
+- **NOT VERIFIED** — rollback execution, full external availability, other browsers and physical devices. Positive search matches were tested only with local fixtures because the live blog is empty.
 
-No task above grants permission to commit, push, merge or deploy.
+The Hugo migration is closed. Future releases require separate authorization.
