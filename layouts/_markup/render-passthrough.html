@@ -1,0 +1,8 @@
+{{- $block := eq .Type "block" -}}
+{{- if .Page.Params.math -}}
+  {{- transform.ToMath .Inner (dict "output" "mathml" "displayMode" $block) -}}
+{{- else if $block -}}
+  {{- printf "$$%s$$" .Inner -}}
+{{- else -}}
+  {{- printf "\\(%s\\)" .Inner -}}
+{{- end -}}

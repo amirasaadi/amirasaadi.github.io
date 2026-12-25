@@ -1,0 +1,19 @@
+{{- with site.Params.homeInfoParams }}
+<section class="intro">
+  <img src="{{ "images/AmirHoseinAsaadi.png" | relURL }}" width="128" height="128" alt="Pixel art portrait of Amir Hosein Asaadi">
+  <h1>{{ .Title }}</h1>
+  <p class="role">{{ .Role }}</p>
+  <p>{{ .Content }}</p>
+  {{ partial "social_icons.html" (dict) }}
+</section>
+{{- end }}
+<section class="background">
+  <h2 id="experience">Experience</h2>
+  <p id="skills">Since April 2025, I’ve worked at Ariverse on information retrieval, document intelligence and quantitative models. See my <a id="work" href="/projects/">engineering projects</a>.</p>
+  <p id="research">Previously, I studied how the brain responds to educational multimedia. Read about my <a href="/research/">research</a>, <a id="education" href="/research/#education">education</a> and <a id="teaching" href="/research/#teaching">teaching</a>, or <a id="cv" href="/Amirhosein%20Asaadi%20CV.pdf">download my CV (PDF)</a>.</p>
+  <p id="personal">Outside work, I enjoy stargazing, hiking and reading.</p>
+</section>
+<h2 class="latest">Latest writing</h2>
+{{- if not .Paginator.Pages }}
+<p class="empty-writing">My earlier writing is on <a href="https://amirasaadi.wordpress.com/">WordPress</a>. New posts will appear here and on the <a href="/blog/">blog</a>.</p>
+{{- end }}
